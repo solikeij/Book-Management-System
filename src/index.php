@@ -4,9 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Management System</title>
+    <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-    <h1>Book Management System</h1>
-    <p>Repository initialized. Modules will be linked here as feature branches merge.</p>
+    <nav class="navbar">
+        <div><strong>Book Management System</strong></div>
+        <div>
+            <a href="/index.php">Books</a>
+            <a href="/books/add.php">Add Book</a>
+            <a href="/categories/index.php">Categories</a>
+        </div>
+    </nav>
+    <div class="container">
+        <!-- Page content goes here -->
+    </div>
 </body>
 </html>
