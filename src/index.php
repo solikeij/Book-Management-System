@@ -10,6 +10,7 @@ if (file_exists($dbFile)) {
         try {
             $bookStmt = $conn->prepare('SELECT COUNT(*) FROM books');
             $bookStmt->execute();
+            $bookCount = 0;
             $bookStmt->bind_result($bookCount);
             $bookStmt->fetch();
             $bookStmt->close();
@@ -17,6 +18,7 @@ if (file_exists($dbFile)) {
 
             $catStmt = $conn->prepare('SELECT COUNT(*) FROM categories');
             $catStmt->execute();
+            $catCount = 0;
             $catStmt->bind_result($catCount);
             $catStmt->fetch();
             $catStmt->close();
