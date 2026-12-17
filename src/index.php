@@ -1,3 +1,4 @@
+
 <?php
 $totalBooks = '—';
 $totalCategories = '—';
@@ -37,11 +38,11 @@ if (file_exists($dbFile)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Management System</title>
-    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
     <header class="navbar">
-        <h1>Book Management System</h1>
+        <div><strong>Book Management System</strong></div>
         <nav>
             <a href="index.php">Home</a>
             <a href="books/list.php">Books</a>
@@ -69,9 +70,9 @@ if (file_exists($dbFile)) {
         <section class="quick-actions">
             <h2>Quick Actions</h2>
             <ul>
-                <li><a href="books/list.php" class="btn-primary">View &amp; Search Books</a></li>
-                <li><a href="books/add.php" class="btn-primary">Add a New Book</a></li>
-                <li><a href="categories/list.php" class="btn-primary">Manage Categories</a></li>
+                <li><a href="books/list.php" class="btn btn-primary">View &amp; Search Books</a></li>
+                <li><a href="books/add.php" class="btn btn-primary">Add a New Book</a></li>
+                <li><a href="categories/list.php" class="btn btn-primary">Manage Categories</a></li>
             </ul>
         </section>
     </main>
