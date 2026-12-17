@@ -1,3 +1,34 @@
+<?php
+$totalBooks = '—';
+$totalCategories = '—';
+$dbStatus = 'Connected';
+
+$dbFile = __DIR__ . '/config/db.php';
+if (file_exists($dbFile)) {
+    require_once $dbFile;
+    if (isset($conn) && $conn instanceof mysqli) {
+        try {
+            $bookStmt = $conn->prepare('SELECT COUNT(*) FROM books');
+            $bookStmt->execute();
+            $bookStmt->bind_result($bookCount);
+            $bookStmt->fetch();
+            $bookStmt->close();
+            $totalBooks = (int) $bookCount;
+
+            $catStmt = $conn->prepare('SELECT COUNT(*) FROM categories');
+            $catStmt->execute();
+            $catStmt->bind_result($catCount);
+            $catStmt->fetch();
+            $catStmt->close();
+            $totalCategories = (int) $catCount;
+        } catch (mysqli_sql_exception $e) {
+            $dbStatus = 'Tables not initialized yet';
+        }
+    }
+} else {
+    $dbStatus = 'Waiting for database config';
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,14 +51,15 @@
     <main class="container">
         <section class="summary">
             <h2>Library Overview</h2>
+            <p>Database status: <strong><?= htmlspecialchars($dbStatus) ?></strong></p>
             <div class="stats">
                 <div class="stat-card">
                     <h3>Total Books</h3>
-                    <p>—</p>
+                    <p><?= htmlspecialchars((string)$totalBooks) ?></p>
                 </div>
                 <div class="stat-card">
                     <h3>Total Categories</h3>
-                    <p>—</p>
+                    <p><?= htmlspecialchars((string)$totalCategories) ?></p>
                 </div>
             </div>
         </section>
