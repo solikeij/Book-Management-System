@@ -6,7 +6,19 @@
     <title>Book Management System</title>
 </head>
 <body>
-    <h1>Book Management System</h1>
-    <p>Repository initialized. Modules will be linked here as feature branches merge.</p>
+    <header class="navbar">
+        <h1>Book Management System</h1>
+        <nav>
+            <a href="index.php">Home</a>
+            <a href="books/list.php">Books</a>
+            <a href="books/add.php">Add Book</a>
+            <a href="categories/list.php">Categories</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Library Overview</h2>
+        <p>Welcome to the Book Management System.</p>
+    </main>
 </body>
 </html>
