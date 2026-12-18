@@ -1,8 +1,8 @@
-
 <?php
 $totalBooks = '—';
 $totalCategories = '—';
 $dbStatus = 'Connected';
+$recentBooks = [];
 
 $dbFile = __DIR__ . '/config/db.php';
 if (file_exists($dbFile)) {
@@ -24,6 +24,28 @@ if (file_exists($dbFile)) {
             $catStmt->fetch();
             $catStmt->close();
             $totalCategories = (int) $catCount;
+
+            // Latest 5 books with their category name
+            $listStmt = $conn->prepare(
+                'SELECT b.id, b.title, b.author, c.name, b.year_published, b.quantity
+                 FROM books b
+                 LEFT JOIN categories c ON c.id = b.category_id
+                 ORDER BY b.created_at DESC, b.id DESC
+                 LIMIT 5'
+            );
+            $listStmt->execute();
+            $listStmt->bind_result($bId, $bTitle, $bAuthor, $bCategory, $bYear, $bQty);
+            while ($listStmt->fetch()) {
+                $recentBooks[] = [
+                    'id'       => $bId,
+                    'title'    => $bTitle,
+                    'author'   => $bAuthor,
+                    'category' => $bCategory,
+                    'year'     => $bYear,
+                    'quantity' => $bQty,
+                ];
+            }
+            $listStmt->close();
         } catch (mysqli_sql_exception $e) {
             $dbStatus = 'Tables not initialized yet';
         }
@@ -38,7 +60,7 @@ if (file_exists($dbFile)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Management System</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
     <header class="navbar">
@@ -65,6 +87,43 @@ if (file_exists($dbFile)) {
                     <p><?= htmlspecialchars((string)$totalCategories) ?></p>
                 </div>
             </div>
+        </section>
+
+        <section class="recent-books">
+            <h2>Recently Added Books</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Year</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if (count($recentBooks) > 0): ?>
+                            <?php foreach ($recentBooks as $book): ?>
+                                <tr>
+                                    <td><?= (int) $book['id'] ?></td>
+                                    <td><?= htmlspecialchars($book['title']) ?></td>
+                                    <td><?= htmlspecialchars($book['author']) ?></td>
+                                    <td><?= htmlspecialchars($book['category'] ?? 'Uncategorized') ?></td>
+                                    <td><?= (int) $book['year'] ?></td>
+                                    <td><?= (int) $book['quantity'] ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="6">No books yet.</td>
+                            </tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+            <p><a href="books/list.php" class="btn btn-secondary">View all books</a></p>
         </section>
 
         <section class="quick-actions">
