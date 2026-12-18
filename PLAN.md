@@ -26,8 +26,8 @@
 | **Phase 2: Docker & Database Foundation** | `Dockerfile` (`php:8.2-apache` + `pdo`, `pdo_mysql`, `mysqli`), `docker-compose.yml` (`web:8080`, `db:mysql:8.0`, `phpmyadmin:8081`), `database/init.sql`, `src/config/db.php` (PRs `#15`, `#16`) | Sam | Completed |
 | **Phase 3: Parallel Feature Development** | Homepage dashboard (`#12`), Books CRUD & search/filter (`#17`–`#20`), Categories CRUD (`#21`–`#25`), JS validation (`#13`), responsive UI CSS (`#26`) | King James, Matthew, Donovanne, Sam | Completed |
 | **Phase 4: Required Merge Conflict Exercise** | Intentional conflict in `src/index.php` between `feature/ui-layout-css` and `main`, resolved cleanly with merge commit (`b7ab226`, PR `#26`) and documented in `README.md` with screenshots (PR `#14`) | Donovanne & King James | Completed |
-| **Phase 5: QA Testing, Bug Fixes & README** | End-to-end CRUD testing, verification of prepared statements & `.env` hygiene, final `README.md` (setup steps, screenshots, verified Merge Conflict Log, member roles) | Myche Gerald + Feature Owners | In Progress |
-| **Phase 6: Pre-Demo Freeze & Live Checking** | Clean-clone `docker compose up -d --build` verification, branch cleanup, Projects board audit, and 5-minute live demo rehearsal | Entire Team | Pending |
+| **Phase 5: QA Testing, Bug Fixes & README** | End-to-end CRUD testing, verification of prepared statements & `.env` hygiene, final `README.md` (setup steps, screenshots, verified Merge Conflict Log, member roles) | Myche Gerald + Feature Owners | Completed |
+| **Phase 6: Pre-Demo Freeze & Live Checking** | Clean-clone `docker compose up -d --build` verification, branch cleanup, Projects board audit, and 5-minute live demo rehearsal | Entire Team | Completed |
 
 ---
 
